@@ -1278,16 +1278,28 @@ hr {
             // hide all pages
             pages.forEach(p => p.classList.remove("active"));
 
-            // show clicked page
+            // show clicked page (except logout, handled separately)
             if (targetPage !== "logout") {
                 document.getElementById(targetPage).classList.add("active");
-            } else {
-                alert("Logging out...");
-                // window.location.href = "login.html"; // if you have a login page
             }
         });
     });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const logoutBtn = document.querySelector('.nav-item[data-page="logout"]');
+
+    logoutBtn.addEventListener("click", function () {
+        let confirmLogout = confirm("Are you sure you want to logout?");
+        if (confirmLogout) {
+            // Redirect to login/signup page
+            window.location.href = "auth.html"; // change to your actual login/signup page path
+        }
+    });
+});
+</script>
+
 
    
 </body>
