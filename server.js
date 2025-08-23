@@ -29,7 +29,7 @@ app.post("/signup", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     db.query(
-        "INSERT INTO users (username, email, password) VALUES (?, ?, ?)",
+        "INSERT INTO users (USERNAME, EMAIL, PASSWORD) VALUES (?, ?, ?)",
         [username, email, hashedPassword],
         (err, result) => {
             if (err) return res.status(500).send("Error registering user");
@@ -43,7 +43,7 @@ app.post("/login", (req, res) => {
     const { username, password } = req.body;
 
     db.query(
-        "SELECT * FROM users WHERE username = ?",
+        "SELECT * FROM users WHERE USERNAME = ?",
         [username],
         async (err, results) => {
             if (err) return res.status(500).send("Error during login");
