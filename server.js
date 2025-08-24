@@ -51,7 +51,8 @@ app.post("/login", (req, res) => {
 
             const user = results[0];
 
-            const isPasswordValid = await bcrypt.compare(password, user.password);
+            // 👇 Fix here: use user.PASSWORD (DB column name)
+            const isPasswordValid = await bcrypt.compare(password, user.PASSWORD);
             if (!isPasswordValid) return res.status(401).send("Invalid password");
 
             res.send("Login successful");

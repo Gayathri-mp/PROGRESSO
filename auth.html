@@ -235,18 +235,21 @@
     </div>
 
     <!-- Right - Sign Up -->
-    <div class="right">
-        <div class="content-wrapper">
-      <button onclick="signup()">Sign Up</button>
-      <div class="form signup-form">
-        <h3>New Here ?</h3>
-        <p class="small-text">sign up and discover a great amount of new opportunity</p>
-<input type="text" id="signupUsername" placeholder="Choose a Username" disabled />
-<input type="email" id="signupEmail" placeholder="Your email address" disabled />
-<input type="password" id="signupPassword" placeholder="Create a Password" disabled />
-      </div>
+<!-- Right - Sign Up -->
+<div class="right">
+  <div class="content-wrapper">
+    <button onclick="enableSignup()">Sign Up</button>
+    <div class="form signup-form">
+      <h3>New Here ?</h3>
+      <p class="small-text">sign up and discover a great amount of new opportunity</p>
+      <input type="text" id="signupUsername" placeholder="Choose a Username" disabled />
+      <input type="email" id="signupEmail" placeholder="Your email address" disabled />
+      <input type="password" id="signupPassword" placeholder="Create a Password" disabled />
+      <button class="sign-in-btn" onclick="signup()">Create Account</button>
     </div>
   </div>
+</div>
+
 
   <script>
     function enableSignup() {
@@ -275,20 +278,29 @@ async function login() {
     const username = document.getElementById("loginUsername").value;
     const password = document.getElementById("loginPassword").value;
 
-    const res = await fetch("http://localhost:5000/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
-    });
+    console.log("Trying to login with:", username, password);
 
-    const message = await res.text();
-    if (message === "Login successful") {
-        alert("Welcome!");
-        window.location.href = "dashboard.html"; // your dashboard page
-    } else {
-        alert(message);
+    try {
+        const res = await fetch("http://localhost:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        const message = await res.text();
+        console.log("Server response:", message);
+
+        if (message === "Login successful") {
+            alert("Welcome!");
+            window.location.href = "dashboard.html";
+        } else {
+            alert(message);
+        }
+    } catch (err) {
+        console.error("Login error:", err);
     }
 }
+
 </script>
 
 </body>
