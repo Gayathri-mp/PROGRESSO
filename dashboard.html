@@ -1301,19 +1301,42 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  // Check if URL has a hash like #projectPage
-  const hash = window.location.hash.substring(1);
-  if (hash) {
-    // Hide all pages
-    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
-    // Show only the requested one
-    const targetPage = document.getElementById(hash);
-    if (targetPage) {
-      targetPage.classList.add("active");
+    const pages = document.querySelectorAll(".page");
+    const navItems = document.querySelectorAll(".nav-item");
+
+    function showPage(pageId) {
+        // hide all pages
+        pages.forEach(p => p.classList.remove("active"));
+        // remove active class from all nav-items
+        navItems.forEach(item => item.classList.remove("active"));
+
+        // show the requested page
+        const page = document.getElementById(pageId);
+        if (page) page.classList.add("active");
+
+        // highlight the correct nav item
+        const activeItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+        if (activeItem) activeItem.classList.add("active");
     }
-  }
+
+    // Handle clicks on sidebar
+    navItems.forEach(item => {
+        item.addEventListener("click", () => {
+            const pageId = item.getAttribute("data-page");
+            showPage(pageId);
+        });
+    });
+
+    // Check URL hash (e.g., #projectPage)
+    const hash = window.location.hash.substring(1); // remove '#'
+    if (hash) {
+        showPage(hash);
+    } else {
+        showPage("dashboardPage"); // default
+    }
 });
 </script>
+
 
 
    
