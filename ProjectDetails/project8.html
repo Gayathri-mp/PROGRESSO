@@ -38,13 +38,16 @@
       margin-bottom: 40px;
     }
 
-    .header h1 {
-      font-size: 2.5rem;
-      background: linear-gradient(to right, #f2cfcf, #fff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-    }
+.header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #f2cfcf, #fff);
+  background-clip: text;              /* Standard */
+  -webkit-background-clip: text;      /* For Chrome, Safari */
+  color: transparent;                 /* Standard fallback */
+  -webkit-text-fill-color: transparent; /* For Safari */
+  margin-bottom: 10px;
+}
+
 
     .header p {
       color: #ddd;
