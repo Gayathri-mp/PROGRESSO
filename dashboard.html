@@ -769,49 +769,49 @@ hr {
             <img src="project1.png" alt="Project 1">
             <h3>School Management System</h3>
             <p>A complete system to manage students, staff, attendance, and exams.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 2">
             <h3>E-Commerce Website</h3>
             <p>An online platform for shopping with payment integration and cart system.</p>
-            <button class="btn-view">View More</button>
+            <a href="project2.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 3">
             <h3>Healthcare Portal</h3>
             <p>Appointment booking, health records, and doctor-patient communication.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 3">
             <h3>Healthcare Portal</h3>
             <p>Appointment booking, health records, and doctor-patient communication.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 3">
             <h3>Healthcare Portal</h3>
             <p>Appointment booking, health records, and doctor-patient communication.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 3">
             <h3>Healthcare Portal</h3>
             <p>Appointment booking, health records, and doctor-patient communication.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 3">
             <h3>Healthcare Portal</h3>
             <p>Appointment booking, health records, and doctor-patient communication.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
         <div class="project-card">
             <img src="project1.png" alt="Project 4">
             <h3>Finance Tracker</h3>
             <p>Personal finance management app with expense tracking and analytics.</p>
-            <button class="btn-view">View More</button>
+            <a href="project1.html" class="btn-view" style="color: #FFFFFF !important; text-decoration: none !important;">View More</a>
         </div>
     </div>
 </div>
@@ -1297,6 +1297,21 @@ document.addEventListener("DOMContentLoaded", function () {
             window.location.href = "auth.html"; // change to your actual login/signup page path
         }
     });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Check if URL has a hash like #projectPage
+  const hash = window.location.hash.substring(1);
+  if (hash) {
+    // Hide all pages
+    document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+    // Show only the requested one
+    const targetPage = document.getElementById(hash);
+    if (targetPage) {
+      targetPage.classList.add("active");
+    }
+  }
 });
 </script>
 
